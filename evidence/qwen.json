@@ -1,0 +1,11 @@
+{
+  "model": "qwen3.7-plus",
+  "http": 200,
+  "received": true,
+  "match": true,
+  "answer": {
+    "address": "경기도 평택시 용죽3로 24, 2층 203호 (용이동)",
+    "booking": "무예약 방문은 가능하지만 대기 시간이 길어질 수 있고 초진 시 진맥과 상담에 시간이 소요되므로 사전 예약을 권장합니다."
+  },
+  "accepted": true
+}

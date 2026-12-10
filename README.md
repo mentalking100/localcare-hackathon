@@ -1,2 +1,39 @@
-# localcare-hackathon
-LocalCare hackathon demo: clinic address and walk-in policy with sources
+# LocalCare · 자우당부부한의원 방문 안내
+
+심평원 API와 AutoRAG를 연결해 LocalCare를 만들었습니다. “자우당부부한의원 주소가 어디고, 예약 없이 가도 되나요?”라고 물으면 심평원 API는 주소를, AutoRAG는 한의원 공식 FAQ의 예약 문답을 찾아줍니다. 두 자료가 같은 지점의 것임을 확인하면 Qwen이 답하고, 환자는 두 출처를 한 화면에서 열어볼 수 있습니다.
+
+## 저장된 시연 열기
+
+1. 저장소를 내려받아 압축을 푼다.
+2. 최상위 폴더의 [index.html](./index.html)을 브라우저에서 연다. 프로그램 설치와 API 키 입력 없이 열 수 있다.
+3. **저장된 답변 확인**을 눌러 주소·예약 안내와 각각의 출처를 본다. 아래 **실행 기록**을 펼치면 검색 순위, 응답 상태와 기록 파일을 확인할 수 있다.
+4. **심사용: Qwen 단독 비교**를 펼치면 같은 질문에 대한 두 응답을 주소·예약 안내·출처별로 확인할 수 있다.
+
+이 화면은 **2026년 12월 10일 실제 호출에서 저장한 자우당 한 건**을 재생한다. 버튼을 누르면 이미 받은 답변을 펼친다. 이전 실행에서 생성된 [결과 HTML](./evidence/result.html)도 함께 제공한다.
+
+## 확인한 결과
+
+| 질문 | 실제 응답에서 확인한 내용 | 출처 |
+|---|---|---|
+| 주소가 어디인가요? | 경기도 평택시 용죽3로 24, 2층 203호 (용이동) | [건강보험심사평가원 병원정보서비스](https://www.data.go.kr/data/15001698/openapi.do) |
+| 예약 없이 방문할 수 있나요? | 무예약 방문은 가능하다. 대기가 길어질 수 있고 초진에는 진맥·상담 시간이 필요해 사전 예약을 권한다. | [자우당부부한의원 공식 FAQ](https://www.jawoodang.com/faq) |
+
+## 같은 질문의 단독 응답과 비교
+
+웹 검색을 끄고 질문만 전달한 Qwen 단독 호출에서는 서울 강남구 주소를 답했고, 예약에 대해 “전화 문의 필수”라고 안내했다. 답변에 인용 URL은 없었다. LocalCare는 심평원에서 평택시 주소를 확인하고 공식 FAQ에서 무예약 방문 가능 여부와 대기 안내를 찾았다. 같은 질문 1건의 저장된 실제 응답 비교입니다. 웹 검색을 켠 Qwen과의 비교나 전체 정확도 평가는 아닙니다. [Qwen 단독 호출 기록](./evidence/qwen-standalone.json)
+
+## 도구별 역할과 호출 위치
+
+실제 기록은 해커톤 당시의 `LocalCare-hira-faq` 작업본에서 생성했다. 발표 영상에 사용한 웹앱은 그 기록과 결과 HTML을 읽어 표시했다. 아래에는 해당 호출 코드를 발췌해 넣었다. SDK·색인의 위치와 행사 모델의 접속 주소는 실행 환경에서 지정하도록 정리했다.
+
+| 역할 | 기록에서 확인할 수 있는 내용 | 공개 소스의 호출 위치 |
+|---|---|---|
+| AutoRAG Agent | 16:13:54 KST 검색 시작. SDK 2.15.0이 기존 색인에서 구절 3개를 반환했다. 공식 예약 문답이 1위였다. [검색 기록](./evidence/search.json) | [agent-search.mjs](./source/agent-search.mjs)의 `runSearch()` → `agent.searchAllDocuments(question, {topK: 3, …})`. [official-faq.mjs](./source/official-faq.mjs)의 `retrieve()`가 검색된 공식 FAQ 문답을 연결한다. |
+| 심평원 병원정보서비스 | 16:19:42 KST 주소 확인. HTTP 200, 결과 코드 `00`, 기관 1곳. [심평원 조회 기록](./evidence/hira.json) | [hira.mjs](./source/hira.mjs)의 `lookup()` → 병원명으로 `GET /B551182/hospInfoServicev2/getHospBasisList` 호출 |
+| 기관 대조 및 Qwen | 기관명·도로명 주소를 대조하고 호수·전화번호를 확인했다. `qwen3.7-plus`가 HTTP 200으로 답변했고 16:20:41 KST에 기록을 저장했다. [Qwen 응답 기록](./evidence/qwen.json) | [answer.mjs](./source/answer.mjs)의 `sameOffice()`와 `answer()` → 심평원 주소와 FAQ의 예약 안내를 입력으로 구성 → [qwen.mjs](./source/qwen.mjs)의 `callQwen()`에서 `POST /chat/completions` 호출 |
+
+## 실행 범위
+
+이 저장소에서 바로 실행할 수 있는 부분은 저장된 결과의 재생이다. 실제 호출 모듈은 코드 검토용으로 제공한다. 새 실호출에는 승인된 심평원 키, 행사 Qwen 키와 접속 주소, AutoRAG SDK와 자우당 공식 FAQ 색인이 필요하다. 키와 모델 접속 주소는 환경변수로 전달한다.
+
+같은 날 16:33 라이브 재실행에서는 AutoRAG가 공식 예약 문답을 찾았고 심평원은 응답 시간을 초과했다. 이때 앱은 주소에 ‘확인 필요’를 표시했고 Qwen을 호출하지 않았다. 영상은 두 출처가 확인된 앞선 성공 기록을 사용한다. 예약 안내는 공식 FAQ에 기재된 방문 방침이며, 실제 당일 대기 시간은 별도로 확인해야 한다.

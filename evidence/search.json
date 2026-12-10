@@ -1,0 +1,38 @@
+{
+  "question": "자우당부부한의원 주소가 어디고, 예약 없이 가도 되나요?",
+  "at": "2026-12-10T07:13:54.413Z",
+  "method": "AutoRAGAgent.searchAllDocuments",
+  "version": "2.15.0",
+  "documents": [
+    {
+      "id": "자우당부부한의원-공식안내",
+      "rank": 1,
+      "sha256": "1d6f9e58bea52cc82f4be7ed06ecf90890ff69ca52510a0a5c72e9de1d8ec69e"
+    },
+    {
+      "id": "자우당부부한의원-공식안내",
+      "rank": 2,
+      "sha256": "729bf5ce32416d644e2d19f0bf0b55fa5fa7fa07231096a92a9c18a7678e3e3b"
+    },
+    {
+      "id": "자우당부부한의원-공식안내",
+      "rank": 3,
+      "sha256": "965e8bdc876ae1fec0cab552dab335d6cb0c1ec731b1d4edb5df879601d55d8f"
+    }
+  ],
+  "title": "자우당부부한의원",
+  "url": "https://www.jawoodang.com/faq",
+  "addresses": [
+    "경기도 평택시 용죽3로 24, 2층 203호 (용이동)"
+  ],
+  "phones": [
+    "0316561275"
+  ],
+  "evidence": [
+    {
+      "rank": 1,
+      "question": "예약 없이 방문해도 진료가 가능한가요?+",
+      "answer": "가능하지만 대기 시간이 길어질 수 있어 사전 예약을 권장합니다. 초진은 진맥과 상담에 시간이 소요되므로 예약 후 방문해 주시면 편안하게 진료받으실 수 있습니다."
+    }
+  ]
+}

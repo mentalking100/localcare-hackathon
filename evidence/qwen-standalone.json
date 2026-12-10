@@ -1,0 +1,12 @@
+{
+  "question": "자우당부부한의원 주소가 어디고, 예약 없이 가도 되나요?",
+  "model": "qwen3.7-plus",
+  "enable_search": false,
+  "http": 200,
+  "started": "2026-12-10T07:47:38.473Z",
+  "finished": "2026-12-10T07:47:50.209Z",
+  "address_quote": "서울특별시 강남구 논현로 86길 12 2층",
+  "reservation_quote": "전화 문의 필수",
+  "cited_urls": [],
+  "description": "실제 모델 응답에서 주소와 예약 지침을 발췌. 원문에 출처 URL 없음."
+}

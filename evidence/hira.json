@@ -1,0 +1,14 @@
+{
+  "question": "자우당부부한의원 주소가 어디고, 예약 없이 가도 되나요?",
+  "http": 200,
+  "code": "00",
+  "total": "1",
+  "source": "https://www.data.go.kr/data/15001698/openapi.do",
+  "at": "2026-12-10T07:19:42.981Z",
+  "status": "unique",
+  "hospital": {
+    "name": "자우당부부한의원",
+    "address": "경기도 평택시 용죽3로 24, 2층 203호 (용이동)",
+    "tel": "031-656-1275"
+  }
+}

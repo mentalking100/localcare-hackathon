@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>LocalCare · 자우당 실행 기록</title>
+<style>
+:root{font:16px/1.65 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;color:#233a33;background:#f6f8f3}*{box-sizing:border-box}
+body{margin:0}main{width:min(43rem,calc(100% - 2rem));margin:clamp(1.3rem,6vh,3.6rem) auto 2rem}
+header{margin-bottom:1.2rem}header strong{color:#28594e;font:700 1.1rem/1.4 "Segoe UI",sans-serif}header b{display:inline-grid;place-items:center;margin-right:.4rem;width:1.8rem;height:1.8rem;background:#28594e;color:white;border-radius:.45rem;font:700 1.3rem Georgia,serif}
+h1{font-size:1.7rem;margin:.9rem 0 .1rem;letter-spacing:-.05em}h2{font-size:.91rem;line-height:1.5;margin:0;color:#294e43}p{margin:.25rem 0 .5rem}
+article{padding:clamp(1.1rem,4vw,1.8rem);background:white;border:1px solid #cedbd2;border-radius:16px}summary,a{cursor:pointer}a{color:#205948;text-underline-offset:.18em}
+small{color:#566b60}.question{font-size:1.15rem;margin:.3rem 0 .9rem;word-break:keep-all}
+.answer>summary{display:list-item;width:fit-content;padding:.45rem 1rem;border-radius:8px;color:#fff;background:#285c50;font-weight:bold}
+.answer>div{border-top:1px solid #dbe4de;margin-top:1rem;padding-top:.9rem}.answer a,.trace a{font-size:.84rem}
+.trace{margin-top:.85rem;border-top:1px solid #cddbd0}.trace>summary{padding:.8rem 0;color:#365549;font-weight:700}
+.trace ol{padding-left:1.5rem}.trace li{margin:.55rem 0}.trace p{font-size:.9rem;overflow-wrap:anywhere}
+a:focus-visible,summary:focus-visible{outline:3px solid #3e8d94;outline-offset:3px}
+
+.compare{margin-top:16px;border-top:1px solid #cddbd0}.compare>summary{padding:14px 3px;cursor:pointer;color:#365549;font-size:15px;font-weight:700}.compare h3{font-size:17px;margin:10px 0 7px}.compare p{margin:6px 0 10px;font-size:14px;line-height:1.6;color:#3f5549}.compare .cq{color:#263d33;font-weight:650}.compare table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}.compare th,.compare td{border-bottom:1px solid #ccdacf;text-align:left;vertical-align:top;padding:8px 9px}.compare thead th{background:#edf2eb}.compare th[scope=row]{width:14%;white-space:nowrap}.compare td{width:43%}.compare td a{color:#205948;text-decoration:underline}.compare .scope{font-size:13px;line-height:1.6}.compare .rcpt{font-size:13px;line-height:1.5}.compare>div{padding-bottom:12px}
+@media(max-width:580px){.compare table,.compare tbody,.compare tr,.compare td,.compare th[scope=row]{display:block;width:100%}.compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.compare th[scope=row]{padding:8px;background:#edf2eb}.compare td{padding:7px 9px}.compare td::before{content:attr(data-col);display:block;font-size:12px;font-weight:700;color:#365549}.compare tr{margin-bottom:8px}}
+</style></head>
+<body><main><header><strong><b aria-hidden="true">L</b> LocalCare</strong>
+<h1>한의원 이용 안내</h1><small>2026년 12월 10일 16:20 KST · 실제 호출의 저장 결과</small></header>
+<article><h2>질문</h2><p class="question">자우당부부한의원 주소가 어디고, 예약 없이 가도 되나요?</p>
+<details class="answer"><summary>저장된 답변 확인</summary>
+<div><h2>주소</h2><p>경기도 평택시 용죽3로 24, 2층 203호 (용이동)</p><a href="https://www.data.go.kr/data/15001698/openapi.do" target="_blank" rel="noreferrer">건강보험심사평가원 · 병원정보서비스</a></div>
+<div><h2>예약 없이 방문</h2><p>무예약 방문은 가능하지만 대기 시간이 길어질 수 있고 초진 시 진맥과 상담에 시간이 소요되므로 사전 예약을 권장합니다.</p><a href="https://www.jawoodang.com/faq" target="_blank" rel="noreferrer">자우당부부한의원 · 공식 예약 FAQ</a></div></details></article>
+<details class="trace"><summary>실행 기록</summary><ol>
+<li><strong>심평원 병원정보서비스</strong><p>16:19:42 KST · HTTP 200 · 결과 코드 00 · 1곳 조회</p><a href="evidence/hira.json">심평원 조회 기록</a></li>
+<li><strong>AutoRAG Agent 공식 FAQ 검색</strong><p>16:13:54 KST 검색 시작 · AutoRAGAgent.searchAllDocuments · SDK 2.15.0 · 3개 구절 중 1위</p><p>“가능하지만 대기 시간이 길어질 수 있어 사전 예약을 권장합니다. 초진은 진맥과 상담에 시간이 소요되므로 예약 후 방문해 주시면 편안하게 진료받으실 수 있습니다.”</p><a href="evidence/search.json">검색 순위와 구절 기록</a></li>
+<li><strong>Qwen 답변 수신</strong><p>16:20:41 KST 기록 저장 · qwen3.7-plus · HTTP 200 · 동일 기관 확인</p><a href="evidence/qwen.json">Qwen 응답 기록</a></li></ol>
+<p><a href="evidence/result.html">당시 생성된 결과 HTML 열기</a></p></details><details class="compare" id="comparison"><summary>심사용: Qwen 단독 비교</summary><div>
+<p class="cq">같은 질문 · 자우당부부한의원 주소가 어디고, 예약 없이 가도 되나요?</p>
+<table aria-label="자우당 단일 사례의 저장 응답 비교"><thead><tr><th scope="col">항목</th><th scope="col">Qwen 단독 (웹 검색 끔)</th><th scope="col">LocalCare</th></tr></thead><tbody>
+<tr><th scope="row">주소</th><td data-col="Qwen 단독 (웹 검색 끔)">서울특별시 강남구 논현로 86길 12 2층</td><td data-col="LocalCare">경기도 평택시 용죽3로 24, 2층 203호 (용이동)</td></tr>
+<tr><th scope="row">예약 안내</th><td data-col="Qwen 단독 (웹 검색 끔)">사전 예약 권장. 방문 전 “전화 문의 필수”로 안내.</td><td data-col="LocalCare">예약 없이 방문 가능. 대기가 길어질 수 있어 사전 예약 권장.</td></tr>
+<tr><th scope="row">출처</th><td data-col="Qwen 단독 (웹 검색 끔)">인용 링크 없음</td><td data-col="LocalCare"><a href="https://www.data.go.kr/data/15001698/openapi.do" rel="noreferrer" target="_blank">심평원 병원정보서비스</a><br><a href="https://www.jawoodang.com/faq" rel="noreferrer" target="_blank">자우당 공식 FAQ</a></td></tr>
+</tbody></table><p class="scope">같은 질문 1건의 저장된 실제 응답 비교입니다. 웹 검색을 켠 Qwen과의 비교나 전체 정확도 평가는 아닙니다.</p>
+<a class="rcpt" href="evidence/qwen-standalone.json" target="_blank" rel="noreferrer">Qwen 단독 호출 기록 · qwen3.7-plus · HTTP 200</a></div></details></main></body></html>
